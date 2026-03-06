@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="sq" data-lang="sq">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Luciano — Rrobaqepësi e Lartë Italiane. Kostume, Tuxedo dhe Blazer të punuara me dorë në Milano." />
+    <meta name="theme-color" content="#000080" />
+    <title>Luciano — Alta Sartoria</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════ GRAIN OVERLAY ══ -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- ═══════════════════════════════════════════ CURSOR ══ -->
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+    <!-- ═══════════════════════════════════════════ HEADER ══ -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+
+            <!-- Logo -->
+            <a href="#home" class="logo" id="logoLink" aria-label="Luciano — Kthehu në fillim">
+                <span class="logo-main">LUCIANO</span>
+                <span class="logo-sub">Alta Sartoria · Est. 1987</span>
+            </a>
+
+            <!-- Primary Navigation -->
+            <nav class="main-nav" id="mainNav" aria-label="Navigimi Kryesor">
+                <ul class="nav-list">
+                    <li class="nav-item nav-has-dropdown">
+                        <button class="nav-link" id="navCollections" aria-haspopup="true" aria-expanded="false">
+                            <span data-i18n="nav.collections">Koleksionet</span>
+                        </button>
+                        <div class="mega-menu" id="megaMenu" role="region" aria-label="Kategoritë e koleksionit">
+                            <div class="mega-inner">
+                                <div class="mega-category">
+                                    <span class="mega-label" data-i18n="nav.outerwear">Veshjet e Jashtme</span>
+                                    <a href="#collections" data-filter="jackets" class="mega-link"
+                                        data-i18n="cat.jackets">Jackets &amp; Coats</a>
+                                    <a href="#collections" data-filter="tuxedos" class="mega-link"
+                                        data-i18n="cat.tuxedos">Tuxedos</a>
+                                </div>
+                                <div class="mega-category">
+                                    <span class="mega-label" data-i18n="nav.tailoring">Rrobaqepësia</span>
+                                    <a href="#collections" data-filter="suits" class="mega-link"
+                                        data-i18n="cat.suits">Suits</a>
+                                    <a href="#collections" data-filter="blazers" class="mega-link"
+                                        data-i18n="cat.blazers">Blazers</a>
+                                </div>
+                                <div class="mega-category">
+                                    <span class="mega-label" data-i18n="nav.casual">Casual &amp; Sport</span>
+                                    <a href="#collections" data-filter="polo" class="mega-link"
+                                        data-i18n="cat.polo">Polo Shirts</a>
+                                    <a href="#collections" data-filter="shoes" class="mega-link"
+                                        data-i18n="cat.shoes">Shoes</a>
+                                </div>
+                                <!-- Removed Editorial Section -->
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="#tailor" class="nav-link" data-i18n="nav.tailor">Rrobaqepësi
+                            Digjitale</a></li>
+                    <li class="nav-item"><a href="#concierge" class="nav-link" data-i18n="nav.concierge">Asistenti
+                            AI</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link" data-i18n="nav.about">Historia</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link" data-i18n="nav.contact">Kontakt</a></li>
+                </ul>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <!-- Language switcher -->
+                <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Zgjidhni gjuhën">
+                    <button class="lang-btn active" data-lang="sq" aria-pressed="true">SQ</button>
+                    <span class="lang-sep" aria-hidden="true">·</span>
+                    <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                    <span class="lang-sep" aria-hidden="true">·</span>
+                    <button class="lang-btn" data-lang="it" aria-pressed="false">IT</button>
+                </div>
+                <!-- Appointments -->
+                <a href="#appointments" class="cta-btn-sm" id="headerApptBtn" data-i18n="nav.book">Rezervo Takim</a>
+                <!-- Mobile menu toggle -->
+                <button class="hamburger" id="hamburgerBtn" aria-label="Hap menunë" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ══════════════════════════════════════ LEGACY OVERLAY (hidden) ══ -->
+    <div class="concierge-overlay" id="conciergeOverlay" aria-hidden="true">
+        <div class="concierge-wrap">
+            <div class="concierge-header">
+                <div>
+                    <span class="concierge-eyebrow">Asistenti Personal</span>
+                    <p class="concierge-tagline">Çfarë po kërkoni sot?</p>
+                </div>
+                <button class="concierge-close" id="conciergeClose" aria-label="Mbyll"><svg width="20" height="20"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg></button>
+            </div>
+            <div class="concierge-input-wrap">
+                <input type="text" class="concierge-input" id="conciergeInput" autocomplete="off" />
+                <button class="concierge-send" id="conciergeSend"><svg width="16" height="16" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="m22 2-7 20-4-9-9-4 20-7z" />
+                    </svg></button>
+            </div>
+            <div class="concierge-response" id="conciergeResponse"></div>
+        </div>
+    </div>
+
+    <!-- ═════════════════════════════════════════════ HERO SECTION ══ -->
+    <section class="hero-section" id="home" aria-label="Seksioni kryesor">
+        <div class="hero-bg">
+            <img src="assets/hero_suit_model.png" alt="Kostum Luciano i punuar me dorë" class="hero-img"
+                loading="eager" />
+            <div class="hero-vignette" aria-hidden="true"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <span class="eyebrow-line" aria-hidden="true"></span>
+                <span data-i18n="hero.eyebrow">Milano · Tiranë · 2025</span>
+                <span class="eyebrow-line" aria-hidden="true"></span>
+            </div>
+            <h1 class="hero-title" data-i18n="hero.title">Arti i<br /><em>Rrobaqepësisë</em></h1>
+            <p class="hero-desc" data-i18n="hero.desc">Çdo qepje, çdo copëz — një vendim i vetëdijshëm.</p>
+            <div class="hero-actions">
+                <a href="#collections" class="btn-primary" data-i18n="hero.cta">Shfleto Koleksionin</a>
+                <a href="#tailor" class="btn-ghost" data-i18n="hero.ctaSecondary">Tailor Digjital</a>
+            </div>
+        </div>
+        <div class="hero-scroll-hint" aria-hidden="true">
+            <span data-i18n="hero.scroll">Rrëshqit poshtë</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════ EDITORIAL INTRO ══ -->
+    <section class="editorial-intro" aria-label="Prezantimi editorial">
+        <div class="editorial-inner">
+            <div class="editorial-text">
+                <h2 class="editorial-h2" data-i18n="editorial.title">Një Garderobë<br />që Tregon Historinë Tuaj.</h2>
+                <p class="editorial-body" data-i18n="editorial.body">Nuk prodhojmë veshje. Ndërtojmë garderoba. Çdo copë
+                    konsultohet, pritet dhe qepet duke pasur parasysh vetëm një person: ju.</p>
+            </div>
+            <div class="editorial-image-pair">
+                <div class="ep-primary">
+                    <img src="assets/hero_fabric_detail.png" alt="Detaj cope luksoz" loading="lazy" />
+                </div>
+                <div class="ep-secondary">
+                    <img src="assets/tuxedo_detail.png" alt="Detaj tuxedo artizanal" loading="lazy" />
+                    <div class="ep-caption" data-i18n="editorial.imageCaption">Koleksioni Privé · Mbikaloje, 2024</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════ COLLECTIONS ══ -->
+    <section class="collections-section" id="collections" aria-label="Koleksionet">
+        <div class="collections-header">
+            <div class="collections-title-wrap">
+                <span class="section-eyebrow" data-i18n="collections.eyebrow">Koleksionet 2025</span>
+                <h2 class="section-title" data-i18n="collections.title">Çdo Kategori,<br />një Filozofi.</h2>
+            </div>
+            <div class="collections-filter" role="tablist" aria-label="Filtro koleksionin">
+                <button class="filter-btn active" role="tab" aria-selected="true" data-filter="all"
+                    data-i18n="filter.all">Të Gjitha</button>
+                <button class="filter-btn" role="tab" aria-selected="false" data-filter="jackets"
+                    data-i18n="cat.jackets">Jackets</button>
+                <button class="filter-btn" role="tab" aria-selected="false" data-filter="tuxedos"
+                    data-i18n="cat.tuxedos">Tuxedos</button>
+                <button class="filter-btn" role="tab" aria-selected="false" data-filter="suits"
+                    data-i18n="cat.suits">Suits</button>
+                <button class="filter-btn" role="tab" aria-selected="false" data-filter="blazers"
+                    data-i18n="cat.blazers">Blazers</button>
+                <button class="filter-btn" role="tab" aria-selected="false" data-filter="shoes"
+                    data-i18n="cat.shoes">Shoes</button>
+            </div>
+        </div>
+
+        <!-- Asymmetric Editorial Grid -->
+        <div class="collection-grid" id="collectionGrid">
+            <!-- Items injected by JS -->
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════ FABRIC DIVIDER ══ -->
+    <div class="fabric-divider" aria-hidden="true">
+        <img src="assets/hero_fabric_detail.png" alt="" class="fabric-bg" />
+        <div class="fabric-overlay">
+            <blockquote class="fabric-quote" data-i18n="quote.text">&ldquo;Veshja e mirë është heshtja që flet.&rdquo;
+            </blockquote>
+            <cite class="fabric-cite" data-i18n="quote.author">— Luciano Ferretti, Fondator</cite>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════ DIGITAL TAILOR ══ -->
+    <section class="tailor-section" id="tailor" aria-label="Tailor Digjital">
+        <div class="tailor-inner">
+            <div class="tailor-intro">
+                <span class="section-eyebrow" data-i18n="tailor.eyebrow">Rrobaqepësi Digjitale</span>
+                <h2 class="section-title" data-i18n="tailor.title">Matjet Tuaja,<br />Preciziteti ynë.</h2>
+                <p class="tailor-desc" data-i18n="tailor.desc">Futni matjet tuaja dhe ne do t'ju udhëzojmë drejt copës
+                    dhe modelit ideal. Mund edhe të rezervoni një vizitë fizike në atelje.</p>
+            </div>
+            <div class="tailor-form-wrap">
+                <!-- Step Indicators -->
+                <div class="stepper" aria-label="Hapat e procesit">
+                    <div class="step active" data-step="1">
+                        <div class="step-num">01</div>
+                        <div class="step-label" data-i18n="step.measurements">Matjet</div>
+                    </div>
+                    <div class="step-connector" aria-hidden="true"></div>
+                    <div class="step" data-step="2">
+                        <div class="step-num">02</div>
+                        <div class="step-label" data-i18n="step.style">Stili</div>
+                    </div>
+                    <div class="step-connector" aria-hidden="true"></div>
+                    <div class="step" data-step="3">
+                        <div class="step-num">03</div>
+                        <div class="step-label" data-i18n="step.confirm">Konfirmim</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Measurements -->
+                <div class="tailor-step" id="tailorStep1">
+                    <div class="measurements-grid">
+
+                        <div class="measurement-field">
+                            <label for="measNeck" class="meas-label">
+                                <span class="meas-name" data-i18n="meas.neck">Qafa</span>
+                                <span class="meas-hint" data-i18n="meas.neckHint">Matni rreth qafës, gishtin
+                                    larg.</span>
+                            </label>
+                            <div class="meas-input-wrap">
+                                <input type="number" id="measNeck" name="neck" min="30" max="60" step="0.5"
+                                    placeholder="38" aria-label="Matja e qafës në cm" />
+                                <span class="meas-unit">cm</span>
+                            </div>
+                        </div>
+
+                        <div class="measurement-field">
+                            <label for="measChest" class="meas-label">
+                                <span class="meas-name" data-i18n="meas.chest">Gjoksi</span>
+                                <span class="meas-hint" data-i18n="meas.chestHint">Pjesa më e gjerë e gjoksit, nën
+                                    sqetull.</span>
+                            </label>
+                            <div class="meas-input-wrap">
+                                <input type="number" id="measChest" name="chest" min="70" max="160" step="0.5"
+                                    placeholder="96" aria-label="Matja e gjoksit në cm" />
+                                <span class="meas-unit">cm</span>
+                            </div>
+                        </div>
+
+                        <div class="measurement-field">
+                            <label for="measWaist" class="meas-label">
+                                <span class="meas-name" data-i18n="meas.waist">Beli</span>
+                                <span class="meas-hint" data-i18n="meas.waistHint">Pika më e ngushtë e belit, pas
+                                    ngrënies.</span>
+                            </label>
+                            <div class="meas-input-wrap">
+                                <input type="number" id="measWaist" name="waist" min="55" max="150" step="0.5"
+                                    placeholder="82" aria-label="Matja e belit në cm" />
+                                <span class="meas-unit">cm</span>
+                            </div>
+                        </div>
+
+                        <div class="measurement-field">
+                            <label for="measShoulders" class="meas-label">
+                                <span class="meas-name" data-i18n="meas.shoulders">Supet</span>
+                                <span class="meas-hint" data-i18n="meas.shouldersHint">Nga maja e supit deri tek
+                                    tjetra.</span>
+                            </label>
+                            <div class="meas-input-wrap">
+                                <input type="number" id="measShoulders" name="shoulders" min="30" max="65" step="0.5"
+                                    placeholder="44" aria-label="Matja e supeve në cm" />
+                                <span class="meas-unit">cm</span>
+                            </div>
+                        </div>
+
+                        <div class="measurement-field">
+                            <label for="measArms" class="meas-label">
+                                <span class="meas-name" data-i18n="meas.arms">Krahët</span>
+                                <span class="meas-hint" data-i18n="meas.armsHint">Nga supi deri tek nyja e dorës, krah
+                                    lehtë i lakuar.</span>
+                            </label>
+                            <div class="meas-input-wrap">
+                                <input type="number" id="measArms" name="arms" min="50" max="90" step="0.5"
+                                    placeholder="63" aria-label="Matja e krahëve në cm" />
+                                <span class="meas-unit">cm</span>
+                            </div>
+                        </div>
+
+                        <div class="measurement-field">
+                            <label for="measHeight" class="meas-label">
+                                <span class="meas-name" data-i18n="meas.height">Gjatësia</span>
+                                <span class="meas-hint" data-i18n="meas.heightHint">Gjatësia totale e trupit pa
+                                    këpucë.</span>
+                            </label>
+                            <div class="meas-input-wrap">
+                                <input type="number" id="measHeight" name="height" min="150" max="220" step="1"
+                                    placeholder="178" aria-label="Gjatësia totale në cm" />
+                                <span class="meas-unit">cm</span>
+                            </div>
+                        </div>
+
+                    </div>
+                    <button class="btn-primary step-next" id="nextToStep2" data-i18n="tailor.nextStep">Hapi Tjetër
+                        →</button>
+                </div>
+
+                <!-- Step 2: Style Preference -->
+                <div class="tailor-step hidden" id="tailorStep2">
+                    <p class="style-intro" data-i18n="tailor.styleIntro">Zgjidhni preferencën tuaj të stilit:</p>
+                    <div class="style-options">
+                        <label class="style-card" for="styleSlim">
+                            <input type="radio" name="fitStyle" id="styleSlim" value="slim" />
+                            <div class="style-card-inner">
+                                <span class="style-name" data-i18n="style.slim">Slim Fit</span>
+                                <span class="style-desc" data-i18n="style.slimDesc">Prerje e ngushtë, moderne. I
+                                    preferuar nga meshkujt me trup atletik.</span>
+                            </div>
+                        </label>
+                        <label class="style-card" for="styleClassic">
+                            <input type="radio" name="fitStyle" id="styleClassic" value="classic" checked />
+                            <div class="style-card-inner">
+                                <span class="style-name" data-i18n="style.classic">Classic Fit</span>
+                                <span class="style-desc" data-i18n="style.classicDesc">Rehati dhe elegancë. Proporcionet
+                                    sartoriale tradicionale italiane.</span>
+                            </div>
+                        </label>
+                        <label class="style-card" for="styleRelaxed">
+                            <input type="radio" name="fitStyle" id="styleRelaxed" value="relaxed" />
+                            <div class="style-card-inner">
+                                <span class="style-name" data-i18n="style.relaxed">Relaxed Fit</span>
+                                <span class="style-desc" data-i18n="style.relaxedDesc">Fleksibël dhe bashkëkohor. Për
+                                    ata që çmojnë rehatin pa sakrifikuar klasen.</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="step-nav">
+                        <button class="btn-ghost step-back" id="backToStep1" data-i18n="tailor.back">← Kthehu</button>
+                        <button class="btn-primary step-next" id="nextToStep3" data-i18n="tailor.nextStep">Konfirmo
+                            →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Confirmation & AI Summary -->
+                <div class="tailor-step hidden" id="tailorStep3">
+                    <div class="confirmation-card" id="confirmationCard">
+                        <div class="confirm-icon" aria-hidden="true">✦</div>
+                        <h3 class="confirm-title" data-i18n="tailor.confirmTitle">Profili Juaj Sartorial</h3>
+                        <div class="confirm-measurements" id="confirmMeasurements"></div>
+                        <div class="confirm-ai-note" id="confirmAiNote" aria-live="polite"></div>
+                        <div class="confirm-actions">
+                            <button class="btn-primary" id="saveProfileBtn" data-i18n="tailor.saveProfile">Ruaj
+                                Profilin</button>
+                            <a href="#appointments" class="btn-ghost" data-i18n="tailor.bookAtelier">Rezervo Atelje
+                                →</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════ AI CONCIERGE SECTION ══ -->
+    <section class="concierge-section" id="concierge" aria-label="Asistenti Personal AI">
+        <div class="concierge-inner">
+
+            <!-- Left: info -->
+            <div>
+                <div class="concierge-avatar" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M12 2a5 5 0 0 1 5 5v1a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5z" />
+                        <path d="M3 21v-1a7 7 0 0 1 7-7h4a7 7 0 0 1 7 7v1" />
+                    </svg>
+                </div>
+                <span class="concierge-section-eyebrow" data-i18n="concierge.eyebrow">Asistenti Personal</span>
+                <h2 class="concierge-section-title" data-i18n="concierge.sectionTitle">Pyesni<br><em
+                        style="font-style:italic;color:var(--aqua)">Konsierjin</em>.</h2>
+                <p class="concierge-section-desc" data-i18n="concierge.sectionDesc">Asistenti ynë personal di për çdo
+                    produkt, çmim dhe disponueshmëri. Por mund edhe t'ju uroj mirëmëngjes.</p>
+                <div class="concierge-capabilities">
+                    <div class="concierge-cap-item" data-i18n="concierge.cap1">Rekomandime produktesh sipas stilit</div>
+                    <div class="concierge-cap-item" data-i18n="concierge.cap2">Informacion për koleksionet dhe çmimet
+                    </div>
+                    <div class="concierge-cap-item" data-i18n="concierge.cap3">Udhëzim për matjet dhe fitin ideal</div>
+                    <div class="concierge-cap-item" data-i18n="concierge.cap4">Rezervim takimi në atelje</div>
+                    <div class="concierge-cap-item" data-i18n="concierge.cap5">Bisedë e lirë — pyesni çfarë të doni
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: chat window -->
+            <div class="concierge-chat-window" id="chatWindow">
+                <div class="chat-toolbar">
+                    <div class="chat-toolbar-dot"></div>
+                    <span class="chat-toolbar-name" data-i18n="concierge.botName">Luciano</span>
+                    <span class="chat-toolbar-status" data-i18n="concierge.online">● Online</span>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Initial welcome message injected by JS -->
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="chat-suggestions" id="chatSuggestions">
+                        <button class="sugg-pill" data-query-sq="Mirëdita!" data-query-en="Hello!"
+                            data-query-it="Buongiorno!">👋 Përshëndetje</button>
+                        <button class="sugg-pill" data-query-sq="Tuxedo për dasëm" data-query-en="Wedding tuxedo"
+                            data-query-it="Smoking matrimonio">Tuxedo dasëm</button>
+                        <button class="sugg-pill" data-query-sq="Sa kushton një kostum?"
+                            data-query-en="How much is a suit?" data-query-it="Quanto costa un abito?">Çmimet</button>
+                        <button class="sugg-pill" data-query-sq="Matjet e mia" data-query-en="My measurements"
+                            data-query-it="Le mie misure">Matjet</button>
+                    </div>
+                    <div class="chat-input-row">
+                        <input type="text" class="chat-input" id="chatInput"
+                            data-i18n-placeholder="concierge.placeholder" placeholder="Pyesni diçka…" autocomplete="off"
+                            aria-label="Shkruani pyetjen tuaj" />
+                        <button class="chat-send-btn" id="chatSendBtn" aria-label="Dërgo">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="m22 2-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════ APPOINTMENTS ══ -->
+    <section class="appointments-section" id="appointments" aria-label="Rezervimet">
+        <div class="appt-inner">
+            <div class="appt-text">
+                <span class="section-eyebrow" data-i18n="appt.eyebrow">Atelje · Milano &amp; Tiranë</span>
+                <h2 class="section-title" data-i18n="appt.title">Takohuni me<br />Rrobaqepësin.</h2>
+                <p class="appt-desc" data-i18n="appt.desc">Çdo takim fillon me kafenë tuaj të preferuar dhe çon drejt
+                    garderobës që meritoni. Zgjatja: 60 min.</p>
+                <div class="appt-info">
+                    <div class="info-row">
+                        <span class="info-icon" aria-hidden="true">◦</span>
+                        <span data-i18n="appt.info1">Konsultim falas, pa detyrim</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon" aria-hidden="true">◦</span>
+                        <span data-i18n="appt.info2">Atelje: Via Montenapoleone 14, Milano</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon" aria-hidden="true">◦</span>
+                        <span data-i18n="appt.info3">Hën – Sht: 09:00 – 18:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="appt-calendar-wrap">
+                <div class="mini-calendar" id="miniCalendar">
+                    <div class="cal-header">
+                        <button class="cal-nav" id="calPrev" aria-label="Muaji i mëparshëm">←</button>
+                        <span class="cal-month-year" id="calMonthYear"></span>
+                        <button class="cal-nav" id="calNext" aria-label="Muaji tjetër">→</button>
+                    </div>
+                    <div class="cal-grid">
+                        <div class="cal-day-header" aria-hidden="true">H</div>
+                        <div class="cal-day-header" aria-hidden="true">M</div>
+                        <div class="cal-day-header" aria-hidden="true">M</div>
+                        <div class="cal-day-header" aria-hidden="true">E</div>
+                        <div class="cal-day-header" aria-hidden="true">P</div>
+                        <div class="cal-day-header" aria-hidden="true">Sh</div>
+                        <div class="cal-day-header" aria-hidden="true">D</div>
+                    </div>
+                    <div class="cal-days" id="calDays" role="grid" aria-label="Ditët e muajit"></div>
+                    <div class="cal-timeslots" id="calTimeslots" aria-live="polite"></div>
+                </div>
+                <div class="appt-form" id="apptForm">
+                    <input type="text" class="appt-input" id="apptName" placeholder=""
+                        data-i18n-placeholder="appt.namePlaceholder" aria-label="Emri juaj" />
+                    <input type="email" class="appt-input" id="apptEmail" placeholder=""
+                        data-i18n-placeholder="appt.emailPlaceholder" aria-label="Email juaj" />
+                    <input type="tel" class="appt-input" id="apptPhone" placeholder=""
+                        data-i18n-placeholder="appt.phonePlaceholder" aria-label="Telefoni juaj" />
+                    <button class="btn-primary appt-submit" id="apptSubmit" data-i18n="appt.submit">Konfirmo
+                        Takimin</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════ ABOUT ══ -->
+    <section class="about-section" id="about" aria-label="Historia e brand-it">
+        <div class="about-inner">
+            <div class="about-image">
+                <img src="assets/atelier_interior.png" alt="Atelieri i Luciano-s në Milano" loading="lazy" />
+                <div class="about-img-caption">
+                    <span data-i18n="about.imgCaption">Atelieri, Via Montenapoleone · Milano</span>
+                </div>
+            </div>
+            <div class="about-text">
+                <span class="section-eyebrow" data-i18n="about.eyebrow">Historia</span>
+                <h2 class="about-title" data-i18n="about.title">Katër Dekada<br /><em>Qepjeje të Ndershme.</em></h2>
+                <div class="about-body">
+                    <p data-i18n="about.p1">Luciano Ferretti hapi atelierin e tij të parë në Tiranë në vitin 1987, në
+                        kohë kur lënda e parë e mirë ishte privilegj i pakët. Ai e mori zanatit me durim — gojë pas
+                        goje, shtresë pas shtrese.</p>
+                    <p data-i18n="about.p2">Sot, me prezencë në Milano dhe Tiranë, Luciano mbetet familjar. Katër
+                        rrobaqepës. Pesëdhjetë vjet eksperiencë kolektive. Asnjë makinë industriale. Vetëm duar,
+                        gërshërë dhe mundësi.</p>
+                    <p data-i18n="about.p3">Ne punojmë me stofa ekskluzive nga Loro Piana, Ermenegildo Zegna dhe
+                        atelierë të vegjël familjare toskane. Çdo meter zgjedhet personalisht.</p>
+                </div>
+                <div class="about-values">
+                    <div class="value-item">
+                        <span class="value-num">40+</span>
+                        <span class="value-label" data-i18n="about.val1">Vjet Eksperiencë</span>
+                    </div>
+                    <div class="value-item">
+                        <span class="value-num">3.000+</span>
+                        <span class="value-label" data-i18n="about.val2">Klientë të Besuar</span>
+                    </div>
+                    <div class="value-item">
+                        <span class="value-num">3</span>
+                        <span class="value-label" data-i18n="about.val3">Atelierë</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════ CONTACT ══ -->
+    <section class="contact-section" id="contact" aria-label="Kontakti">
+        <div class="contact-inner">
+            <div class="contact-left">
+                <span class="section-eyebrow" data-i18n="contact.eyebrow">Kontakti</span>
+                <h2 class="contact-title" data-i18n="contact.title">Çdo Bisedë<br />Fillon Kështu.</h2>
+                <p class="contact-desc" data-i18n="contact.desc">Jemi të disponueshëm me email, telefon ose
+                    personalisht. Nuk ka formulare të gjata — vetëm komunikim njerëzor.</p>
+            </div>
+            <div class="contact-right">
+                <div class="contact-locations">
+                    <div class="location-card">
+                        <h3 class="location-name">Milano</h3>
+                        <p class="location-addr">Via Montenapoleone, 14<br />20121 Milano MI · Italia</p>
+                        <a href="tel:+390223456789" class="location-link">+39 02 2345 6789</a>
+                        <a href="mailto:milano@luciano.it" class="location-link">milano@luciano.it</a>
+                    </div>
+                    <div class="location-card">
+                        <h3 class="location-name">Tiranë</h3>
+                        <p class="location-addr">Rruga e Durrësit, 112<br />1001 Tiranë · Shqipëri</p>
+                        <a href="tel:+355692345678" class="location-link">+355 69 234 5678</a>
+                        <a href="mailto:tirane@luciano.al" class="location-link">tirane@luciano.al</a>
+                    </div>
+                    <div class="location-card">
+                        <h3 class="location-name">Prishtinë</h3>
+                        <p class="location-addr">Rruga Aktash<br />10000 Prishtinë · Kosovë</p>
+                        <a href="tel:+38349123456" class="location-link">+383 49 123 456</a>
+                        <a href="mailto:prishtina@luciano.al" class="location-link">prishtina@luciano.al</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════ FOOTER ══ -->
+    <footer class="site-footer" aria-label="Footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="footer-logo">LUCIANO</span>
+                <span class="footer-est" data-i18n="footer.est">Alta Sartoria · Est. 1987</span>
+            </div>
+            <nav class="footer-nav" aria-label="Navigimi i footer-it">
+                <a href="#collections" data-i18n="nav.collections">Koleksionet</a>
+                <a href="#tailor" data-i18n="nav.tailor">Tailor Digjital</a>
+                <a href="#about" data-i18n="nav.about">Historia</a>
+                <a href="#contact" data-i18n="nav.contact">Kontakt</a>
+            </nav>
+            <div class="footer-legal">
+                <span data-i18n="footer.copy">© 2025 Luciano Alta Sartoria. Të gjitha të drejtat e rezervuara.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ══════════════════════════════════════ MOBILE NAV ══ -->
+    <div class="mobile-nav" id="mobileNav" aria-modal="true" role="dialog" aria-label="Menuja mobile">
+        <div class="mobile-nav-inner">
+            <ul class="mobile-nav-list">
+                <li><button class="mobile-cat-toggle" data-i18n="nav.collections">Koleksionet <span>+</span></button>
+                    <ul class="mobile-cat-sub" hidden>
+                        <li><a href="#collections" data-filter="jackets" data-i18n="cat.jackets">Jackets &amp; Coats</a>
+                        </li>
+                        <li><a href="#collections" data-filter="tuxedos" data-i18n="cat.tuxedos">Tuxedos</a></li>
+                        <li><a href="#collections" data-filter="suits" data-i18n="cat.suits">Suits</a></li>
+                        <li><a href="#collections" data-filter="blazers" data-i18n="cat.blazers">Blazers</a></li>
+                        <li><a href="#collections" data-filter="sweaters" data-i18n="cat.sweaters">Sweaters</a></li>
+                        <li><a href="#collections" data-filter="polo" data-i18n="cat.polo">Polo Shirts</a></li>
+                        <li><a href="#collections" data-filter="shoes" data-i18n="cat.shoes">Shoes</a></li>
+                    </ul>
+                </li>
+                <li><a href="#tailor" data-i18n="nav.tailor">Rrobaqepësi Digjitale</a></li>
+                <li><a href="#about" data-i18n="nav.about">Historia</a></li>
+                <li><a href="#contact" data-i18n="nav.contact">Kontakt</a></li>
+            </ul>
+            <div class="mobile-cta">
+                <a href="#appointments" class="btn-primary" data-i18n="nav.book">Rezervo Takim</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════ PRODUCT DETAIL MODAL ══ -->
+    <div class="product-modal" id="productModal" aria-hidden="true" role="dialog">
+        <div class="product-modal-backdrop" id="modalBackdrop"></div>
+        <div class="product-modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Mbyll">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+            </button>
+            <div class="modal-body">
+                <div class="modal-image-wrap">
+                    <img id="modalImg" src="" alt="" />
+                </div>
+                <div class="modal-info">
+                    <span class="modal-cat" id="modalCat"></span>
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <p class="modal-price" id="modalPrice"></p>
+                    <div class="modal-desc">
+                        <p data-i18n="modal.desc">Pjesë e koleksionit tonë ekskluziv, e punuar me dorë nga mjeshtrit
+                            tanë në Milano. Çdo detaj është kuruar për të siguruar fit-in perfekt dhe ndjesinë e luksit
+                            të vërtetë.</p>
+                    </div>
+                    <div class="modal-actions">
+                        <a href="#appointments" class="btn-primary modal-book-btn" id="modalBookBtn"
+                            data-i18n="modal.book">Rezervo Takim për këtë produkt</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
